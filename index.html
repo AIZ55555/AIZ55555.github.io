@@ -1,115 +1,100 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ciallo～(∠・ω< )⌒☆</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      background-color: rgba(0, 0, 0, .90);
-      text-align: center;
-      color: rgba(220, 220, 220, .20);
-      font-family: sans-serif;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-    .banner {
-      width: 350px;
-      max-width: 100%;
-      height: auto;
-      display: block;
-      margin: 10px auto 0;
-    }
-    .box {
-      position: relative;
-      width: 325px;
-      max-width: 90vw;
-      height: 555px;
-      background-color: rgba(169, 169, 169, .10);
-      margin: 20px auto 50px;
-      border-radius: 30px;
-      overflow: hidden;
-    }
-    .diagonal-1 {
-      transform: rotate(-10deg);
-      transform-origin: center;
-      width: 135%;
-      height: 135%;
-      margin-left: -10%;
-      margin-top: -10%;
-      pointer-events: none;
-    }
-    #startButton {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      padding: 0;
-      background: transparent;
-      border: none;
-      cursor: pointer;
-      z-index: 10;
-    }
-    #startButton:active {
-      background-color: rgba(0, 0, 0, .25);
-    }
-    h1 {
-      font-size: 40px;
-      line-height: 1.6;
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ciallo～(∠・ω <)⌒☆</title>
+    <style type="text/css">
+        body {
+            height: 720px;
+            background-color: rgba(0,0,0,.90);
+            text-align: center;
+            color: rgba(220,220,220,.20);
+   .....     }
+        .box {
+            width: 345px;
+            height: 580px;
+            background-color: rgba(169,169,169,.10);
+            margin: 20px auto;
+            border-radius: 30px; 
+            overflow: hidden;
+             }
+        .diagonal-1 {
+            transform: rotate(-10deg);
+            transform-origin: center;
+            width: 135%;
+            height: 135%;
+            margin-left: -10%;
+            margin-top: -10%;
+                    }
+        button {
+            white-space: nowrap; 
+            min-width: 0; 
+            overflow: hidden; 
+            text-overflow: ellipsis;
+                }
+        #startButton {
+            position: absolute;
+            top: 58.5%;
+            left: 20%;
+            transform: translate(-18%, -50%);
+            padding: 285px 170px;
+            font-size: 25px;
+            background-color: rgba(0,0,0,.15);
+            color: black;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            z-index: 10;
+                     }
+          }
+        h1 {
+            font-size: 40px;
+       }
+    </style>
 </head>
 <body>
-  <img class="banner" src="IMG_20251114_155533.jpg" alt="banner">
-
-  <div class="box">
-    <div class="diagonal-1">
-      <h1>
-        Ciallo～(∠・ω< )⌒☆<br><br>
-        Ciallo～(∠・ω< )⌒☆<br><br>
-        Ciallo～(∠・ω< )⌒☆<br><br>
-        Ciallo～(∠・ω< )⌒☆<br><br>
-        Ciallo～(∠・ω< )⌒☆<br><br>
-        Ciallo～(∠・ω< )⌒☆<br><br>
-        Ciallo～(∠・ω< )⌒☆
-      </h1>
+ <img src="IMG_20251114_155533.jpg" width="350">
+   <div class="box">
+     <div class="diagonal-1">
+        <h1>
+            Ciallo～(∠・ω <)⌒☆<br><br>Ciallo～(∠・ω <)⌒☆<br><br>Ciallo～(∠・ω <)⌒☆<br><br>Ciallo～(∠・ω <)⌒☆<br><br>Ciallo～(∠・ω <)⌒☆<br><br>Ciallo～(∠・ω <)⌒☆<br><br>Ciallo～(∠・ω <)⌒☆
+        </h1>
+     </div>
+     <button id="startButton"></button>
     </div>
-    <button id="startButton" aria-label="随机播放 Ciallo 语音"></button>
-  </div>
-
-  <script>
-    const audioFiles = Array.from(
-  { length: 14 },
-  (_, i) => `ciallo${i + 1}.mp3`
-);
-    
-    const preloaded = audioFiles.map(src => {
-      const a = new Audio(src);
-      a.preload = 'auto';
-      return a;
-    });
-
-    const startButton = document.getElementById('startButton');
-    let currentAudio = null;
-
-    startButton.addEventListener('click', () => {
-      if (currentAudio) {
-        currentAudio.pause();
-        currentAudio.currentTime = 0;
-      }
-
-      const randomIndex = Math.floor(Math.random() * audioFiles.length);
-      currentAudio = preloaded[randomIndex];
-      currentAudio.currentTime = 0;
-
-      currentAudio.play().catch(err => {
-        console.warn('播放失败:', audioFiles[randomIndex], err);
-      });
-    });
-  </script>
+    <script>
+        const audioFiles = [
+            "ciallo1.mp3",
+            "ciallo2.mp3",
+            "ciallo3.mp3",
+            "ciallo5.mp3",
+            "ciallo6.mp3",
+            "ciallo7.mp3",
+            "ciallo8.mp3",
+            "ciallo9.mp3",
+            "ciallo10.mp3",
+            "ciallo11.mp3",
+            "ciallo12.mp3",
+            "ciallo13.mp3",
+            "ciallo14.mp3"
+        ];
+        
+        const startButton = document.getElementById('startButton');
+        let currentAudio = null;
+        
+        startButton.addEventListener('click', function() {
+            if (currentAudio) {
+                currentAudio.pause();
+                currentAudio.currentTime = 0;
+            }
+            
+            const randomIndex = Math.floor(Math.random() * audioFiles.length);
+            const audioUrl = audioFiles[randomIndex];
+            
+            currentAudio = new Audio(audioUrl);
+            currentAudio.play();
+        });
+    </script>
 </body>
-        </html>
+            </html>
